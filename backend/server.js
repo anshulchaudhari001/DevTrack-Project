@@ -43,6 +43,8 @@ app.use('/api', (_, res) => res.status(404).json({ error: 'Unknown endpoint' }))
 if (process.env.RENDER)
   app.get('/', (_, res) => res.json({ ready: mongoose.connection.readyState === 1 }))
 const root = path.resolve(__dirname, '../frontend/out')
+// The exported dashboard has both a page and a directory of nested routes.
+app.get(['/dashboard','/dashboard/'],(_,res)=>res.sendFile(path.join(root,'dashboard.html')))
 app.use(express.static(root, { extensions: ['html'] }))
 app.get('*', (_, res) => res.status(404).sendFile(path.join(root, '404.html')))
 app.use((err, req, res, next) => {
