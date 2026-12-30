@@ -1,6 +1,40 @@
 {
-  "dependencies": {
-    "dotenv": "^17.4.2",
-    "mongoose": "^9.6.2"
+  "name": "devtrack",
+  "version": "1.0.0",
+  "description": "DevTrack - Full Stack Developer Productivity Dashboard (MERN Stack)",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail npm:server npm:client",
+    "build": "npm run build -w frontend",
+    "start": "node backend/server.js",
+    "test": "node --test backend/tests/*.test.js",
+    "lint": "npm run lint -w frontend",
+    "setup": "node backend/setup.js",
+    "test:browser": "node backend/tests/browser.cjs",
+    "check": "npm run lint && npm test && npm run build",
+    "demo": "npm run build && node backend/preview.js",
+    "server": "npm start -w backend",
+    "client": "npm run dev -w frontend"
+  },
+  "keywords": [
+    "mern",
+    "productivity",
+    "dashboard",
+    "developer-tools",
+    "task-management",
+    "time-tracking"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.10.3",
+    "playwright-core": "^1.66.1"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "private": true,
+  "engines": {
+    "node": ">=22.15.0"
   }
 }

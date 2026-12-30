@@ -1,0 +1,29 @@
+name: DevTrack checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MONGOMS_VERSION: 8.0.12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:browser
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Build deployment image
+        run: docker build -t devtrack:ci .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devtrack-client
+          path: frontend/out
+          retention-days: 7

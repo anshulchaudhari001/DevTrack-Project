@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mongo:8.0
+    volumes:
+      - devtrack-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  web:
+    build: .
+    env_file: backend/.env
+    environment:
+      MONGO_URI: mongodb://db:27017/devtrack
+      PORT: "5000"
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  devtrack-data:
