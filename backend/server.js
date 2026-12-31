@@ -5,7 +5,7 @@ const mongoose = require('mongoose')
 const { rateLimit } = require('express-rate-limit')
 const app = express()
 app.set('query parser', 'simple')
-if (process.env.TRUST_PROXY_HOPS === '1' || process.env.RENDER) app.set('trust proxy', 1)
+if (process.env.TRUST_PROXY_HOPS === '1' || process.env.RENDER || process.env.VERCEL) app.set('trust proxy', 1)
 app.use(
   require('helmet')({
     contentSecurityPolicy: {

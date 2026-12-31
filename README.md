@@ -88,10 +88,10 @@ GitHub Actions runs checks on pushes and pull requests, builds the Docker image 
 
 ### Hosted setup
 
-- Vercel uses the frontend directory. Its vercel.json selects the static Next.js output in out and forwards /api requests to the Render service using same-origin paths. The previous VITE_API_URL variable is unused.
-- Render runs backend/server.js with MONGO_URI. Use Node 24 and the repository lockfile. The API provides /api/health for readiness checks. When deploying behind a different reverse proxy, verify the trust settings before accepting traffic.
+- Set the Vercel root to frontend and include files outside the root for the backend workspace. The static Next.js export and the Node function in frontend/api/handler.js share the same origin. No external API URL is required.
+- Use Node 24. Set MONGO_URI as a sensitive production variable with a database-specific read/write role. Keep previews isolated from production data. Each warm function shares a pool of up to five connections. Rate limits are per instance.
 - Existing users sign in again after the move to cookie sessions. Existing timer records are read using the interval between their timestamps without rewriting the data. New passwords need at least 10 characters and at most 72 UTF-8 bytes.
-- Check production readiness and run the demo workflow after a release. If the API is unavailable, inspect the Render deployment before routing users to the new frontend.
+- Verify /api/health returns HTTP 200 with ready=true, then test the private demo and logout. Inspect Vercel function logs if readiness fails.
 
 ## Repository guide
 
